@@ -17,3 +17,10 @@ With chatgpt i figured out why i can't commit
     try
 
     try pulling this
+
+# it worked but only by doing 
+    -git pull
+
+
+# commit doesn't work on source control
+    -i only use terminal and git commands
