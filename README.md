@@ -15,3 +15,5 @@ With chatgpt i figured out why i can't commit
 
 
     try
+
+    try pulling this
