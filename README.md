@@ -13,6 +13,7 @@
         - Building ideas about booking system Photobooth while with ai but still reviewing the code and can still understand how it works and not adding too much lines of code that i do not understand yet
         - Built first page of it made by ai but i reviewed it before implementing the code
         - CSS i understand the specificity ai built on css design 
+        - i do not know all of the css design that is in my styles.css yet, it's just to have ideas what it can be with a little bit of css
 
 
 
