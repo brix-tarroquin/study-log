@@ -33,3 +33,51 @@
     - Git and Github
     - New Repository at GItHub 
     - Built Initial web Booking System (work with ai) 
+
+
+
+
+# Mistake:
+    - Not focusing on the task
+    - Rushing the task too much
+    - Lack of clear understanding on the topic you are learning.
+    - you can't maximize the learning in 6 hours
+
+# Strategy learning:
+    - Try to find the best strategy/way to use your hours of learning:
+        - consume knowledge:
+        - implement the topic/code:
+        - re-call the most forgetable/difficult topic on learning.
+            - Example: What is git merging and how to implement it?
+                - Re-call: execute the command of git merge in your repository project.
+
+
+---------------
+
+    Blocker: 
+        - Not able to learn CSS using: 
+        - Don't use phone when learning how to implement a CSS sytax.
+
+        - Git merging, branching, commands
+        - Try to learn using https://learngitbranching.js.org/
+
+    Difficulties:
+        - Underestanding the topic.
+
+
+    Task to today:
+        - Git merging and understandings
+
+    Blockers / Concerns:
+        - How to find git repo learning’s
+    
+
+
+
+
+
+
+--------------------
+
+# Brian Task:
+    - How to use claude?
