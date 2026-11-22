@@ -74,10 +74,23 @@
 
 
 
+-------------------
 
-
+# confusions/curiosity
+    - Can i commit 99 times and just do 1 push after 99 commits?
+    - When will i actually use Git Branching and Merging?
+    - What parts of git i will usually use daily with VScode and the least important parts of git that i will definitely use but just accasionally.
+    - But how can i figure out my own learning strategy? 
+    - How can i possibly do to shrink the 6 hour learning into 3 hour learning but still focused and at my peak absorbing complicated infos
+    - Should i really be sleeping 8 hours a day to maximize my learning focus? 
+    - What is the best pattern/way to take notes for recalling informations that are forgetable? 
 
 --------------------
 
 # Brian Task:
     - How to use claude?
+
+
+
+
+
