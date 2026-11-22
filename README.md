@@ -22,3 +22,14 @@
         - Haven't tried Git Branching and Merging it
         - Got stuck at Learning it for Days
         - I can't learn at phone now because I'm at CSS phase and FreeCodeCamp app on my phone can't do interactive mode so without that thing i am having a hard time picturing what the code will be
+
+
+
+# Show what you have accomplish this week
+    - Action plan checklist done
+    - Week 1 Done
+    - HTML Complete
+    - Computers Complete
+    - Git and Github
+    - New Repository at GItHub 
+    - Built Initial web Booking System (work with ai) 
