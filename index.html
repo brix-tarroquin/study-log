@@ -13,15 +13,19 @@
 <body>
   <header class="shell">
     <nav aria-label="Main navigation">
-      <a class="brand" href="#">
+      <a class="brand" href="#" aria-label="Shutterbox home">
         <span class="brand-mark" aria-hidden="true"></span>
         Shutterbox
       </a>
-      <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <div class="nav-links">
+      <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nav-links" id="navLinks">
         <a href="#packages">Packages</a>
         <a href="#gallery">Gallery</a>
-        <a href="#booking">About</a>
+        <a href="#booking">Booking</a>
         <a class="nav-button" href="#booking">Book now</a>
       </div>
     </nav>
@@ -39,7 +43,7 @@
         </div>
       </div>
       <div class="hero-visual">
-        <img class="hero-image" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85" alt="Couple celebrating at their wedding">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85" alt="Couple celebrating at their wedding" fetchpriority="high">
         <div class="badge">Photo fun<br>starts here</div>
       </div>
     </section>
@@ -60,7 +64,7 @@
               <li>Fun digital props</li>
               <li>Online gallery delivery</li>
             </ul>
-            <button class="card-button" type="button" data-package="The Classic">Select package</button>
+            <button class="card-button" type="button" data-package="The Classic" aria-pressed="false">Select package</button>
           </article>
           <article class="package-card featured">
             <span class="popular">Popular</span>
@@ -72,7 +76,7 @@
               <li>Printed 2×6 photo strips</li>
               <li>Attendant included</li>
             </ul>
-            <button class="card-button" type="button" data-package="The Celebration">Select package</button>
+            <button class="card-button" type="button" data-package="The Celebration" aria-pressed="false">Select package</button>
           </article>
           <article class="package-card">
             <h3>The Luxe</h3>
@@ -83,7 +87,7 @@
               <li>Instant sharing station</li>
               <li>Custom guestbook album</li>
             </ul>
-            <button class="card-button" type="button" data-package="The Luxe">Select package</button>
+            <button class="card-button" type="button" data-package="The Luxe" aria-pressed="false">Select package</button>
           </article>
         </div>
       </div>
@@ -95,10 +99,10 @@
         <p>A few favorites from celebrations we have been lucky to be part of.</p>
       </div>
       <div class="gallery-grid">
-        <figure><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=85" alt="Friends taking photos together"></figure>
-        <figure><img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=700&q=85" alt="Wedding guests celebrating"></figure>
-        <figure><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=85" alt="Outdoor wedding celebration"></figure>
-        <figure><img src="https://images.unsplash.com/photo-1507501336603-6e31db2be093?auto=format&fit=crop&w=900&q=85" alt="Couple smiling at an event"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=85" alt="Friends taking photos together" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=700&q=85" alt="Wedding guests celebrating" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=85" alt="Outdoor wedding celebration" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1507501336603-6e31db2be093?auto=format&fit=crop&w=900&q=85" alt="Couple smiling at an event" loading="lazy"></figure>
       </div>
     </section>
 
@@ -117,11 +121,11 @@
         <form class="booking-form" id="bookingForm">
           <div class="field">
             <label for="name">Your name</label>
-            <input id="name" name="name" type="text" placeholder="Alex Morgan" required>
+            <input id="name" name="name" type="text" placeholder="Alex Morgan" autocomplete="name" required>
           </div>
           <div class="field">
             <label for="email">Email address</label>
-            <input id="email" name="email" type="email" placeholder="alex@example.com" required>
+            <input id="email" name="email" type="email" placeholder="alex@example.com" autocomplete="email" required>
           </div>
           <div class="field">
             <label for="date">Event date</label>
@@ -149,7 +153,7 @@
           </div>
           <div class="field">
             <label for="location">Event location</label>
-            <input id="location" name="location" type="text" placeholder="City or venue">
+            <input id="location" name="location" type="text" placeholder="City or venue" autocomplete="street-address">
           </div>
           <div class="field full">
             <label for="message">Anything else?</label>
@@ -164,11 +168,73 @@
 
   <footer>
     <div class="shell footer-inner">
-      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span>Shutterbox</a>
+      <a class="brand" href="#" aria-label="Shutterbox home"><span class="brand-mark" aria-hidden="true"></span>Shutterbox</a>
       <span>© 2026 Shutterbox Photo Co.</span>
-      <div class="socials"><a href="#">Instagram</a><a href="#">Pinterest</a></div>
+      <div class="socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a></div>
     </div>
   </footer>
 
+  <script>
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+    const bookingForm = document.querySelector("#bookingForm");
+    const packageSelect = document.querySelector("#package");
+    const dateInput = document.querySelector("#date");
+    const formStatus = document.querySelector(".form-status");
+
+    if (menuButton && navLinks) {
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        navLinks.classList.toggle("is-open", !isOpen);
+      });
+
+      navLinks.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          menuButton.setAttribute("aria-expanded", "false");
+          navLinks.classList.remove("is-open");
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          menuButton.setAttribute("aria-expanded", "false");
+          navLinks.classList.remove("is-open");
+          menuButton.focus();
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-package]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedPackage = button.dataset.package;
+        packageSelect.value = selectedPackage;
+
+        document.querySelectorAll("[data-package]").forEach((packageButton) => {
+          packageButton.setAttribute("aria-pressed", "false");
+        });
+        button.setAttribute("aria-pressed", "true");
+
+        document.querySelector("#booking").scrollIntoView({ behavior: "smooth" });
+        packageSelect.focus({ preventScroll: true });
+      });
+    });
+
+    if (dateInput) {
+      const today = new Date();
+      const timezoneOffset = today.getTimezoneOffset() * 60000;
+      dateInput.min = new Date(today.getTime() - timezoneOffset).toISOString().split("T")[0];
+    }
+
+    if (bookingForm) {
+      bookingForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const name = bookingForm.elements.name.value.trim();
+        formStatus.textContent = `Thanks${name ? `, ${name}` : ""}. This static demo has not sent a request; connect a form endpoint to receive submissions.`;
+        formStatus.className = "form-status is-demo";
+      });
+    }
+  </script>
 </body>
 </html>

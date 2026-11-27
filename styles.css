@@ -14,7 +14,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--cream);
-  font-family: Arial, sans-serif;
+  font-family: "DM Sans", Arial, sans-serif;
   line-height: 1.5;
 }
 
@@ -47,6 +47,16 @@ nav {
   font-size: 20px;
 }
 
+.brand-mark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  vertical-align: 1px;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -69,6 +79,29 @@ nav {
   display: none;
 }
 
+.badge {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  text-align: center;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.1;
+  transform: rotate(5deg);
+  box-shadow: 0 8px 24px rgb(36 39 32 / 12%);
+}
+
+.hero-visual {
+  position: relative;
+}
+
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -81,7 +114,7 @@ nav {
 .section-heading h2,
 .booking-copy h2 {
   margin: 0 0 18px;
-  font-family: Georgia, serif;
+  font-family: "Instrument Serif", Georgia, serif;
   font-size: 56px;
   line-height: 1;
 }
@@ -142,10 +175,25 @@ section {
 }
 
 .package-card {
+  position: relative;
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 24px;
   background: var(--white);
+}
+
+.popular {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--white);
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .package-card.featured {
@@ -191,6 +239,56 @@ section {
 .featured .card-button {
   background: var(--ink);
   color: var(--white);
+}
+
+.nav-button,
+.button,
+.card-button,
+.menu-button,
+a {
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.nav-button:hover,
+.button:hover,
+.featured .card-button:hover,
+.card-button:hover {
+  filter: brightness(0.92);
+}
+
+.card-button:active,
+.button:active,
+.nav-button:active {
+  transform: translateY(1px);
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #9caf91;
+  outline-offset: 3px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgb(102 116 95 / 15%);
+  outline: none;
+}
+
+.form-status {
+  min-height: 0;
+  color: #526047;
+  font-size: 14px;
+}
+
+.form-status:not(:empty) {
+  min-height: 21px;
+}
+
+.form-status.is-demo {
+  padding: 10px 12px;
+  border-left: 3px solid var(--green);
+  background: var(--cream);
 }
 
 .gallery-grid {
@@ -304,12 +402,57 @@ footer {
 }
 
 @media (max-width: 560px) {
-  .nav-links {
-    gap: 12px;
+  nav {
+    position: relative;
   }
 
-  .nav-links a:not(.nav-button) {
+  .menu-button {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-button span {
+    width: 18px;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  .nav-links {
     display: none;
+  }
+
+  .nav-links.is-open {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% - 1px);
+    right: 24px;
+    left: 24px;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+    background: var(--cream);
+    box-shadow: 0 16px 30px rgb(36 39 32 / 10%);
+  }
+
+  .nav-links.is-open a {
+    padding: 12px 16px;
+  }
+
+  .nav-links.is-open .nav-button {
+    margin: 8px;
   }
 
   .hero {
