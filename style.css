@@ -1,1 +1,25 @@
-/* Shared stylesheet for every page of the Study Log. Styles will be added in a later step. */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: rgb(207, 245, 209);
+    color: #333;
+}
+nav ul {
+    display: flex;
+    gap: 20px;
+    list-style-type: none;
+    padding: 0;
+}
+nav a {
+    text-decoration: none;
+    color: darkgreen;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+nav a:focus {
+    text-decoration: underline;
+}
