@@ -16,14 +16,14 @@ Built: I didn't build anything but tomorrow i'll try to maximize plaaning the we
 Stuck on: Focusing what's more important and time management and also doom scrolling on social media
 
 Date: Friday, 12/04/2026
-Learned:
-Built:
-Stuck on:
+Learned: More things about Claude, Watched some videos and read some articles about it
+Built: Planned idea what website to build alongside my journey and stared the files awith initial prompts and still reviewed the codes while working with claude as my senior web developer mentor
+Stuck on: Know how to build and using git and github but doesn't know what website to build and the needs of it
 
 Date: Saturday, 12/05/2026
-Learned:
-Built:
-Stuck on:
+Learned: Still watched Claude same thing 
+Built: Continued what i made yesterday and Learning on what i am building and mistakes
+Stuck on: CSS because i didn't continue it today but i'll do it tomorrow
 
 Date: Sunday, 12/06/2026
 Learned:
