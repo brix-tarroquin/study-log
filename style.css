@@ -1,25 +1,48 @@
+:root {
+    --accent: darkgreen;
+    --card-bg: lightskyblue;
+    --page-bg: rgb(207, 245, 209);
+    --text: #333;
+    --space: 20px;
+}
 body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
     max-width: 700px;
     margin: 0 auto;
-    padding: 20px;
-    background-color: rgb(207, 245, 209);
-    color: #333;
+    padding: var(--space);
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 nav ul {
     display: flex;
-    gap: 20px;
+    gap: var(--space);
     list-style-type: none;
     padding: 0;
 }
 nav a {
     text-decoration: none;
-    color: darkgreen;
+    color: var(--accent);
 }
-nav a:hover {
+nav a:hover, nav a:focus-visible {
     text-decoration: underline;
 }
-nav a:focus {
-    text-decoration: underline;
+article {
+    background-color: var(--card-bg);
+    padding: var(--space);
+    border-radius: 8px;
+    margin-bottom: var(--space);
+    border: 1px solid var(--accent);
+}
+article dt {
+    font-weight: bold;
+}
+nav a[aria-current="page"] {
+    border-bottom: 2px solid var(--accent);
+}
+.stuck article {
+    border-left: 5px solid var(--accent);
+}
+.solved article {
+    border-left: 5px solid var(--accent);
 }
