@@ -4,6 +4,8 @@
     --page-bg: rgb(207, 245, 209);
     --text: #333;
     --space: 20px;
+    --stuck: #c0392b;
+    --solved: darkgreen;
 }
 body {
     font-family: Arial, sans-serif;
@@ -27,6 +29,9 @@ nav a {
 nav a:hover, nav a:focus-visible {
     text-decoration: underline;
 }
+nav a[aria-current="page"] {
+    border-bottom: 2px solid var(--accent);
+}
 article {
     background-color: var(--card-bg);
     padding: var(--space);
@@ -37,12 +42,9 @@ article {
 article dt {
     font-weight: bold;
 }
-nav a[aria-current="page"] {
-    border-bottom: 2px solid var(--accent);
-}
 .stuck article {
-    border-left: 5px solid var(--accent);
+    border-left: 5px solid var(--stuck);
 }
 .solved article {
-    border-left: 5px solid var(--accent);
+    border-left: 5px solid var(--solved);
 }
