@@ -66,6 +66,7 @@ article dt {
 @media (max-width: 600px) {
     :root {
         --space: 10px;
+        --gap: 20px;
     }
     h1 {
         font-size: 1.75rem;
@@ -75,5 +76,8 @@ article dt {
     }
     dd {
         margin-left: var(--space);
+    }
+    nav {
+        gap: var(--gap);
     }
 }
