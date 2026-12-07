@@ -62,6 +62,9 @@ article dt {
     border-left: 5px solid var(--solved);
 }
 
+.hidden {
+    display: none;
+}
 
 @media (max-width: 600px) {
     :root {
