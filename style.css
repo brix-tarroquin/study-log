@@ -7,6 +7,7 @@
     --stuck: #c0392b;
     --solved: darkgreen;
 }
+
 body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
@@ -16,22 +17,27 @@ body {
     background-color: var(--page-bg);
     color: var(--text);
 }
+
 nav ul {
     display: flex;
     gap: var(--space);
     list-style-type: none;
     padding: 0;
 }
+
 nav a {
     text-decoration: none;
     color: var(--accent);
 }
+
 nav a:hover, nav a:focus-visible {
     text-decoration: underline;
 }
+
 nav a[aria-current="page"] {
     border-bottom: 2px solid var(--accent);
 }
+
 article {
     background-color: var(--card-bg);
     padding: var(--space);
@@ -39,12 +45,35 @@ article {
     margin-bottom: var(--space);
     border: 1px solid var(--accent);
 }
+
+article h3 {
+    margin-top: 0;
+}
+
 article dt {
     font-weight: bold;
 }
+
 .stuck article {
     border-left: 5px solid var(--stuck);
 }
+
 .solved article {
     border-left: 5px solid var(--solved);
+}
+
+
+@media (max-width: 600px) {
+    :root {
+        --space: 10px;
+    }
+    h1 {
+        font-size: 1.75rem;
+    }
+    h2 {
+        font-size: 1.25rem;
+    }
+    dd {
+        margin-left: var(--space);
+    }
 }
