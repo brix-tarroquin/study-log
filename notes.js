@@ -4,7 +4,7 @@ const monthSections = document.querySelectorAll("section[data-month]");
 filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
         const selectedMonth = button.dataset.month;
-        const isAll = selectedMonth == "all";
+        const isAll = selectedMonth === "all";
 
         monthSections.forEach((section) => {
             const sectionMonth = section.dataset.month;
