@@ -15,6 +15,13 @@ filterButtons.forEach((button) => {
                 section.classList.add("hidden") ;
             }
         });
+        
+        filterButtons.forEach((btn) => {
+            btn.setAttribute("aria-pressed", "false");
+        });
+
+        button.setAttribute("aria-pressed", "true");
+
     });
 });
 

@@ -66,6 +66,11 @@ article dt {
     display: none;
 }
 
+.filters button[aria-pressed="true"] {
+    background-color: var(--accent);
+    color: white;
+}
+
 @media (max-width: 600px) {
     :root {
         --space: 10px;
