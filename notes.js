@@ -5,6 +5,8 @@ filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
         const selectedMonth = button.dataset.month;
         const isAll = selectedMonth === "all";
+        localStorage.setItem("lastMonth", selectedMonth);
+
 
         monthSections.forEach((section) => {
             const sectionMonth = section.dataset.month;
@@ -13,7 +15,7 @@ filterButtons.forEach((button) => {
                 section.classList.remove("hidden");
             } else {
                 section.classList.add("hidden") ;
-            }
+            } 
         });
         
         filterButtons.forEach((btn) => {
