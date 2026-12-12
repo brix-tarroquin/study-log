@@ -103,6 +103,14 @@ filterButtons.forEach((button) => {
     });
 });
 
+notes.forEach((note) => {
+    monthSections.forEach((section) => {
+        if ( section.dataset.month === note.month) {
+            section.append(createNoteCard(note));
+        }
+    });
+});
+
 const savedMonth = localStorage.getItem("lastMonth"); 
 
 if (savedMonth !== null) {
