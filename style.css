@@ -71,7 +71,7 @@ article dt {
     color: white;
 }
 
-@media (max-width: 600px) {
+@media  (max-width: 600px) {
     :root {
         --space: 10px;
         --gap: 20px;
