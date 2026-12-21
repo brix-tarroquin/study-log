@@ -45,6 +45,17 @@ button {
     padding: 0 10px;
     border: 2px solid var(--accent);
     vertical-align: top;
+    background-color: var(--page-bg);
+    color: var(--accent);
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--rule);
+}
+
+#toggle-solved {
+    margin-bottom: var(--line);
 }
 
 .filters {
@@ -81,6 +92,14 @@ article h3 {
 
 article dt {
     font-weight: bold;
+}
+
+dd ul {
+    margin-bottom: 0;
+}
+
+.stuck article, .solved article {
+    padding-left: var(--space);
 }
 
 .stuck article {
