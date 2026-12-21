@@ -1,11 +1,13 @@
 :root {
-    --accent: darkgreen;
-    --card-bg: lightskyblue;
-    --page-bg: rgb(207, 245, 209);
-    --text: #333;
+    --accent: #22356b;
+    --card-bg: transparent;
+    --page-bg: #fdfdf8;
+    --text: #2b2f3a;
     --space: 20px;
-    --stuck: #c0392b;
-    --solved: darkgreen;
+    --stuck: #c8434d;
+    --solved: #23694a;
+    --rule: #d5e2ee;
+    --margin-line: #e9a3a8;
 }
 
 body {
