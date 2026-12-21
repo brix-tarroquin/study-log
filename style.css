@@ -10,14 +10,31 @@
     --margin-line: #e9a3a8;
 }
 
+html {
+    background-color: var(--page-bg);
+    background-image: linear-gradient(transparent 31px, var(--rule) 31px);
+    background-size: 100% 32px;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Atkinson Hyperlegible", Arial, sans-serif;
     line-height: 1.6;
     max-width: 700px;
     margin: 0 auto;
     padding: var(--space);
-    background-color: var(--page-bg);
+    box-sizing: border-box;
+    min-height: 100vh;
+    border-left: 2px solid var(--margin-line);
     color: var(--text);
+}
+
+h1, h2, h3 {
+    font-family: Kalam, cursive;
+    color: var(--accent);
+}
+
+button {
+    font: inherit;
 }
 
 nav ul {
