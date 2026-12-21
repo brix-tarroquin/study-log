@@ -33,11 +33,13 @@ No frameworks or libraries, on purpose. I'm building a strong foundation in the 
 - Loading JSON with `fetch` and `async/await`
 - Remembering a visitor's choice with `localStorage`
 - Working with branches and pull requests
+- Event delegation for buttons created by JavaScript
+- Handling loading errors with `try`/`catch`
 
 ## What's next
 
-- Show a message if the notes fail to load
-- Create the month buttons and sections automatically from the notes
+- Keep adding daily notes
+- Add new blockers and move them to Solved as I fix them
 
 ## About me
 
