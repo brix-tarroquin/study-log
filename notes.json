@@ -1,5 +1,18 @@
 [
     {
+        "title": "Debugging, fetch, and my first pull request",
+        "date": "2026-12-13",
+        "dateText": "December 13, 2026",
+        "month": "dec-2026",
+        "points": [
+            "Debugging with breakpoints",
+            "Nested loops, written on my own",
+            "JSON, fetch, Promises, and async/await",
+            "Ran my first local server",
+            "Made my first branch and pull request"
+        ]
+    },
+    {
         "title": "Highlight active filter button",
         "date": "2026-12-09",
         "dateText": "December 9, 2026",
