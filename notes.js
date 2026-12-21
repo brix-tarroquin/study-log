@@ -1,20 +1,71 @@
-const filterButtons = document.querySelectorAll(".filters button");
-const monthSections = document.querySelectorAll("section[data-month]");
+const main = document.querySelector("main");
+const filters = document.querySelector(".filters");
 
 async function loadNotes() {
-    const response = await fetch("notes.json");
-    const notes = await response.json();
+    try {
+        const response = await fetch("notes.json");
+
+        if (!response.ok) {
+            throw new Error(`notes.json returned ${response.status}`);
+        }
+
+        const notes = await response.json();
 
         notes.forEach((note) => {
-        monthSections.forEach((section) => {
-            if ( section.dataset.month === note.month) {
-                section.append(createNoteCard(note));
+            let section = document.querySelector(`section[data-month="${note.month}"]`);
+
+            if (section === null) {
+                section = createMonth(note);
             }
+
+            section.append(createNoteCard(note));
         });
-    });
+
+        const savedMonth = localStorage.getItem("lastMonth");
+        const savedButton = filters.querySelector(`button[data-month="${savedMonth}"]`);
+
+        if (savedButton !== null) {
+            applyFilter(savedMonth);
+        }
+    } catch (error) {
+        console.error(error);
+        showLoadError();
+    }
 }
 
 loadNotes();
+
+function showLoadError() {
+    const message = document.createElement("p");
+    message.setAttribute("role", "alert");
+    message.textContent = "The notes couldn't load. Refresh the page to try again.";
+    main.append(message);
+}
+
+function createMonth(note) {
+    const monthName = new Date(note.date).toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+    });
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.month = note.month;
+    button.setAttribute("aria-pressed", "false");
+    button.textContent = monthName;
+    filters.append(button);
+
+    const section = document.createElement("section");
+    section.dataset.month = note.month;
+
+    const heading = document.createElement("h2");
+    heading.textContent = monthName;
+    section.append(heading);
+    main.append(section);
+
+    return section;
+}
 
 function createNoteCard(note) {
     const card = document.createElement("article");
@@ -42,40 +93,24 @@ function createNoteCard(note) {
 function applyFilter(selectedMonth) {
     const isAll = selectedMonth === "all";
 
-    monthSections.forEach((section) => {
-        const sectionMonth = section.dataset.month;
-
-        if (isAll || sectionMonth === selectedMonth) {
-            section.classList.remove("hidden");
-        } else {
-            section.classList.add("hidden");
-        }
+    document.querySelectorAll("section[data-month]").forEach((section) => {
+        const isMatch = section.dataset.month === selectedMonth;
+        section.classList.toggle("hidden", !isAll && !isMatch);
     });
 
-    filterButtons.forEach((btn) => {
-        if (btn.dataset.month === selectedMonth) {
-            btn.setAttribute("aria-pressed", "true");
-        } else {
-            btn.setAttribute("aria-pressed", "false");
-        }
-
+    filters.querySelectorAll("button").forEach((button) => {
+        const isSelected = button.dataset.month === selectedMonth;
+        button.setAttribute("aria-pressed", isSelected);
     });
 }
 
-filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-        const selectedMonth = button.dataset.month;
-        localStorage.setItem("lastMonth", selectedMonth);
-        applyFilter(selectedMonth);
+filters.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
 
-    });
+    if (button === null) {
+        return;
+    }
+
+    localStorage.setItem("lastMonth", button.dataset.month);
+    applyFilter(button.dataset.month);
 });
-
-
-
-const savedMonth = localStorage.getItem("lastMonth"); 
-
-if (savedMonth !== null) {
-    applyFilter(savedMonth);
-}
-
