@@ -118,3 +118,19 @@ article dt {
         gap: var(--gap);
     }
 }
+
+@media (min-width: 960px) {
+    article {
+        position: relative;
+    }
+
+    article time {
+        position: absolute;
+        top: 0;
+        left: -135px;
+        width: 100px;
+        text-align: right;
+        font-family: Kalam, cursive;
+        color: var(--stuck);
+    }
+}
