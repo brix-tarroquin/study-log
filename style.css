@@ -1,21 +1,68 @@
 :root {
-    --accent: darkgreen;
-    --card-bg: lightskyblue;
-    --page-bg: rgb(207, 245, 209);
-    --text: #333;
+    --accent: #22356b;
+    --page-bg: #fdfdf8;
+    --text: #2b2f3a;
     --space: 20px;
-    --stuck: #c0392b;
-    --solved: darkgreen;
+    --stuck: #c8434d;
+    --solved: #23694a;
+    --rule: #d5e2ee;
+    --margin-line: #e9a3a8;
+    --line: 32px;
+}
+
+html {
+    background-color: var(--page-bg);
+    background-image: linear-gradient(transparent 31px, var(--rule) 31px);
+    background-size: 100% var(--line);
+    background-position: 0 -7px;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
+    font-family: "Atkinson Hyperlegible", Arial, sans-serif;
+    line-height: var(--line);
+    padding: var(--line) var(--space);
     max-width: 700px;
     margin: 0 auto;
-    padding: var(--space);
-    background-color: var(--page-bg);
+    box-sizing: border-box;
+    min-height: 100vh;
+    border-left: 2px solid var(--margin-line);
     color: var(--text);
+}
+
+h1, h2, h3 {
+    font-family: Kalam, cursive;
+    color: var(--accent);
+    line-height: var(--line);
+}
+
+h1, h2, h3, p, ul, dl {
+    margin: 0 0 var(--line);
+}
+
+button {
+    font: inherit;
+    line-height: 28px;
+    padding: 0 10px;
+    border: 2px solid var(--accent);
+    vertical-align: top;
+    background-color: var(--page-bg);
+    color: var(--accent);
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--rule);
+}
+
+#toggle-solved {
+    margin-bottom: var(--line);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--line) 8px;
+    margin-bottom: var(--line);
 }
 
 nav ul {
@@ -39,19 +86,23 @@ nav a[aria-current="page"] {
 }
 
 article {
-    background-color: var(--card-bg);
-    padding: var(--space);
-    border-radius: 8px;
-    margin-bottom: var(--space);
-    border: 1px solid var(--accent);
+    margin-bottom: var(--line);
 }
 
-article h3 {
-    margin-top: 0;
+h3 {
+    margin-bottom: 0;
 }
 
 article dt {
     font-weight: bold;
+}
+
+dd ul {
+    margin-bottom: 0;
+}
+
+.stuck article, .solved article {
+    padding-left: var(--space);
 }
 
 .stuck article {
@@ -74,7 +125,9 @@ article dt {
 @media  (max-width: 600px) {
     :root {
         --space: 10px;
-        --gap: 20px;
+    }
+    body {
+        margin-left: var(--space);
     }
     h1 {
         font-size: 1.75rem;
@@ -85,7 +138,23 @@ article dt {
     dd {
         margin-left: var(--space);
     }
-    nav {
-        gap: var(--gap);
+    nav ul {
+        gap: 20px;
+    }
+}
+
+@media (min-width: 960px) {
+    article {
+        position: relative;
+    }
+
+    article time {
+        position: absolute;
+        top: 0;
+        left: -135px;
+        width: 100px;
+        text-align: right;
+        font-family: Kalam, cursive;
+        color: var(--stuck);
     }
 }
