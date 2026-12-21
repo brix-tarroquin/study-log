@@ -2,28 +2,45 @@ const main = document.querySelector("main");
 const filters = document.querySelector(".filters");
 
 async function loadNotes() {
-    const response = await fetch("notes.json");
-    const notes = await response.json();
+    try {
+        const response = await fetch("notes.json");
 
-    notes.forEach((note) => {
-        let section = document.querySelector(`section[data-month="${note.month}"]`);
-
-        if (section === null) {
-            section = createMonth(note);
+        if (!response.ok) {
+            throw new Error(`notes.json returned ${response.status}`);
         }
 
-        section.append(createNoteCard(note));
-    });
+        const notes = await response.json();
 
-    const savedMonth = localStorage.getItem("lastMonth");
-    const savedButton = filters.querySelector(`button[data-month="${savedMonth}"]`);
+        notes.forEach((note) => {
+            let section = document.querySelector(`section[data-month="${note.month}"]`);
 
-    if (savedButton !== null) {
-        applyFilter(savedMonth);
+            if (section === null) {
+                section = createMonth(note);
+            }
+
+            section.append(createNoteCard(note));
+        });
+
+        const savedMonth = localStorage.getItem("lastMonth");
+        const savedButton = filters.querySelector(`button[data-month="${savedMonth}"]`);
+
+        if (savedButton !== null) {
+            applyFilter(savedMonth);
+        }
+    } catch (error) {
+        console.error(error);
+        showLoadError();
     }
 }
 
 loadNotes();
+
+function showLoadError() {
+    const message = document.createElement("p");
+    message.setAttribute("role", "alert");
+    message.textContent = "The notes couldn't load. Refresh the page to try again.";
+    main.append(message);
+}
 
 function createMonth(note) {
     const monthName = new Date(note.date).toLocaleDateString("en-US", {
